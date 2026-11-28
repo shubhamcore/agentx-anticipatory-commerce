@@ -17,18 +17,17 @@ temp = ROOT/"tmp/v5_media"
 temp.mkdir(exist_ok=True, parents=True)
 dest.mkdir(exist_ok=True, parents=True)
 
-def pdf(name):
+def pdf(name, folder=dest, version="V5"):
     from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
     styles = getSampleStyleSheet()
     blocks = []
-    for part in (dest/(name+".md")).read_text(encoding="utf8").strip().split("\n\n"):
+    for part in (folder/(name+".md")).read_text(encoding="utf8").strip().split("\n\n"):
         style = "Title" if part.startswith("# ") else "Heading2" if part.startswith("## ") else "BodyText"
         blocks.extend([Paragraph(escape(part.lstrip("# ").replace("\n"," ")),styles[style]), Spacer(1,8)])
-    SimpleDocTemplate(str(dest/(name+".pdf")),title="AgentX V5 "+name).build(blocks)
+    SimpleDocTemplate(str(folder/(name+".pdf")),title=f"AgentX {version} {name}").build(blocks)
 
 def build():
-    from PIL import Image,ImageDraw,ImageFont
     report = json.loads((ROOT/"outputs/v5/comparison.json").read_text())
     v4, v5 = (report["public_dev"][k] for k in ("v4","v5"))
     agent = Agent(Tools())
@@ -53,17 +52,22 @@ def build():
         ("Reproduce the result", ["python official_kit/evaluate.py --agent submission_v5.py","python scripts/v5_experiment.py fit","python scripts/v5_experiment.py final","Human validation remains pending."],
          "The repository includes the official output for every public request, policy selection evidence, tests and reproduction commands. The evaluator and catalogue are hash checked. The public development score is forty. Hidden competition performance remains unknown, and useful safe anticipation on ordinary requests is still the open engineering problem.")
     ]
+    render_cards(cards)
+
+def render_cards(cards, folder=dest, staging=temp, version="V5"):
+    from PIL import Image, ImageDraw, ImageFont
+    staging.mkdir(parents=True, exist_ok=True)
     for name in ("ABSTRACT","ARCHITECTURE"):
-        pdf(name)
-    (dest/"DEMO_SCRIPT.md").write_text("\n\n".join(f"## {i*30}s  {title}\n\n{speech}" for i,(title,_,speech) in enumerate(cards)),encoding="utf8")
-    (temp/"narration.json").write_text(json.dumps([speech for _,_,speech in cards]),encoding="utf8")
+        pdf(name, folder, version)
+    (folder/"DEMO_SCRIPT.md").write_text("\n\n".join(f"## {i*30}s  {title}\n\n{speech}" for i,(title,_,speech) in enumerate(cards)),encoding="utf8")
+    (staging/"narration.json").write_text(json.dumps([speech for _,_,speech in cards]),encoding="utf8")
     fonts = [Path("C:/Windows/Fonts/segoeui.ttf"),Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")]
     fontpath = next(p for p in fonts if p.is_file())
     def font(size):return ImageFont.truetype(str(fontpath),size)
     for i,(title,lines,_) in enumerate(cards):
         img=Image.new("RGB",(1280,720),"#10283b")
         draw=ImageDraw.Draw(img)
-        draw.text((62,55),"AGENTX V5   /   ANTICIPATORY COMMERCE",font=font(23),fill="#81dac5")
+        draw.text((62,55),f"AGENTX {version}   /   ANTICIPATORY COMMERCE",font=font(23),fill="#81dac5")
         draw.text((60,123),title,font=font(53),fill="white")
         y=246
         for line in lines:
@@ -71,21 +75,24 @@ def build():
                 draw.text((62,y),segment,font=font(30),fill="#e0ebee")
                 y+=46
             y+=11
-        img.save(temp/f"{i}.png")
+        img.save(staging/f"{i}.png")
 
-def encode():
+def encode(folder=dest, staging=temp):
     import wave
     segments=[]
     for i in range(6):
-        wav=temp/f"{i}.wav"
+        wav=staging/f"{i}.wav"
         with wave.open(str(wav)) as audio:
             if audio.getnframes()/audio.getframerate()>30:raise ValueError("Narration exceeds its scene")
-        seg=temp/f"{i}.mp4"
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-loop","1","-framerate","2","-i",str(temp/f"{i}.png"),"-i",str(wav),"-af","apad","-t","30","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",str(seg)],check=True)
+        seg=staging/f"{i}.mp4"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-loop","1","-framerate","2","-i",str(staging/f"{i}.png"),"-i",str(wav),"-af","apad","-t","30","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",str(seg)],check=True)
         segments.append(f"file '{i}.mp4'")
-    listing=temp/"segments.txt"
+    listing=staging/"segments.txt"
     listing.write_text("\n".join(segments),encoding="ascii")
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(listing),"-vf","setpts=N/(2*TB)","-af","atrim=duration=179.9","-t","180","-c:v","libx264","-c:a","aac","-movflags","+faststart",str(dest/"DEMO_3MIN.mp4")],check=True)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",str(listing),"-vf","setpts=N/(2*TB)","-af","atrim=duration=179.9","-t","180","-c:v","libx264","-c:a","aac","-movflags","+faststart",str(folder/"DEMO_3MIN.mp4")],check=True)
 
-if sys.argv[1]=="build":build()
-else:encode()
+if __name__ == "__main__":
+    if sys.argv[1] == "build":
+        build()
+    else:
+        encode()
