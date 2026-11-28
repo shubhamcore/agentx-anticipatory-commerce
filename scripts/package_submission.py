@@ -1,5 +1,5 @@
 """Build one competition ZIP from tracked source and the verified local kit."""
-import argparse,hashlib,json,shutil,subprocess,tempfile,zipfile
+import argparse,hashlib,json,shutil,subprocess,tempfile,zipfile,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def digest(data):return hashlib.sha256(data).hexdigest()
@@ -7,12 +7,12 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--publication',type=Path,required=True,help='JSON returned by the GitHub verification step')
     ap.add_argument('--out',type=Path,default=ROOT/'dist/AgentX_Final_Submission_v4.zip');a=ap.parse_args()
-    pub=json.loads(a.publication.read_text(encoding='utf8-sig'))
+    pub=json.loads(a.publication.read_text(encoding='utf-8-sig'))
     sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     if pub['head']!=sha or pub['private'] or not pub['ci'] or pub['ci'][0]['conclusion']!='success':
         raise SystemExit('Publication must match the public HEAD with passing CI')
     subprocess.run(['git','diff','--exit-code','HEAD'],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
-    subprocess.run(['python','scripts/audit_protocol.py'],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,'scripts/audit_protocol.py'],cwd=ROOT,check=True)
     names=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
     with tempfile.TemporaryDirectory(prefix='agentx-package-') as temp:
         dest=Path(temp)/'AgentX';dest.mkdir()
