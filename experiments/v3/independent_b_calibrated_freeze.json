@@ -1,0 +1,19 @@
+{
+  "source": {
+    "submission_agent.py": "8c5ef21abd3acaaee4d7c3a2296e329052014f57730227921e26a4edb722b172",
+    "agentx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "agentx/adapter.py": "1655f46c78f769acc1ab32cb7090c1e45464712d879f9dfb67965db9a8213d7f",
+    "agentx/base_agent.py": "c65646550013f0a21c455c166e2a7a437ff9bd94bc5d7f2732bf91ddd2dcb4e8",
+    "agentx/calibration.py": "e842e4388a4d721a90ec0a346938c1e3600882c5ac0b665fbda885c7787d1eb6",
+    "agentx/candidates.py": "5db6addae8a1ce341affdeb79f69bb2772b4ff3fc072e1339a850b28584069ab",
+    "agentx/language.py": "a5f78e2b539888c9a2a7a8a272239a4767df16c7c3c35676404551e2221953fe",
+    "agentx/lexicon.py": "ca27f42b6f7fa40d4e93d19a81617f3fff39a1c65020835d80c6d9d125344e58",
+    "agentx/models.py": "a3dedc239e0d502141e7390d541f152035fd0bcc1047b04d231d0968678c3606",
+    "agentx/normalise.py": "e399b94a79e87b5a94c8e58745391011043b6e98d4a4bf9da41ed4e13032e2c0",
+    "agentx/parser.py": "a2eca0c148b81a35bc881f5b1f29ecc33c2d152aea1552804e68d83403d1a5e3",
+    "agentx/stopping.py": "33056f3d4c1d9bca2d97506f5b927e6190e607d00ef33bf94e4896db98c6e12b",
+    "models/commit_risk.json": "423502ca7d760ada395568dc2bd25623edb04e9e0f4c826f1acdce26f2d4e483"
+  },
+  "test_sha256": "19bb8394d8d7395657a0548c922ed06cc8a7405040b3078a11a4b754a6aead3e",
+  "protocol": "Independent model-agent author blind to implementation; test results not used for parser tuning."
+}

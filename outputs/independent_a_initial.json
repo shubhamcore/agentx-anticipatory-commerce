@@ -1,0 +1,143 @@
+{
+  "n": 60,
+  "accuracy": 0.85,
+  "wrong_commits": 2,
+  "early_words": 0.0,
+  "requests_early": 0,
+  "searches": 0.9833333333333333,
+  "by_tag": {
+    "absent_category": {
+      "n": 1,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 0.0
+    },
+    "after_ending": {
+      "n": 11,
+      "accuracy": 0.8181818181818182,
+      "wrong_commits": 2,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "ambiguity": {
+      "n": 10,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "either": {
+      "n": 5,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "exclusion": {
+      "n": 5,
+      "accuracy": 0.6,
+      "wrong_commits": 1,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "hinglish": {
+      "n": 2,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "late_constraint": {
+      "n": 3,
+      "accuracy": 0.3333333333333333,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "late_correction": {
+      "n": 20,
+      "accuracy": 0.75,
+      "wrong_commits": 2,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "mandatory_unverified_feature": {
+      "n": 3,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "numerical_words": {
+      "n": 4,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "omitted_constraints": {
+      "n": 1,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "omitted_size": {
+      "n": 1,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "repeated_changes": {
+      "n": 3,
+      "accuracy": 0.3333333333333333,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "unsupported": {
+      "n": 4,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 0.75
+    }
+  },
+  "provenance": {
+    "source": {
+      "submission_agent.py": "8f7688ed1dafedb9a9f527d058843f19e9fa917656cda36096979874e745d037",
+      "agentx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "agentx/adapter.py": "1655f46c78f769acc1ab32cb7090c1e45464712d879f9dfb67965db9a8213d7f",
+      "agentx/base_agent.py": "d2022df9a7cf91f436d9017ad50db7cd1b323002b95308eed85ebce3ae627be5",
+      "agentx/candidates.py": "5db6addae8a1ce341affdeb79f69bb2772b4ff3fc072e1339a850b28584069ab",
+      "agentx/language.py": "a5f78e2b539888c9a2a7a8a272239a4767df16c7c3c35676404551e2221953fe",
+      "agentx/lexicon.py": "ca27f42b6f7fa40d4e93d19a81617f3fff39a1c65020835d80c6d9d125344e58",
+      "agentx/models.py": "a3dedc239e0d502141e7390d541f152035fd0bcc1047b04d231d0968678c3606",
+      "agentx/normalise.py": "e399b94a79e87b5a94c8e58745391011043b6e98d4a4bf9da41ed4e13032e2c0",
+      "agentx/parser.py": "a2eca0c148b81a35bc881f5b1f29ecc33c2d152aea1552804e68d83403d1a5e3",
+      "agentx/stopping.py": "33056f3d4c1d9bca2d97506f5b927e6190e607d00ef33bf94e4896db98c6e12b"
+    },
+    "test_sha256": "659eaad26d33387a2a563663e1a5573e0c254014cf763f71a297cb94a8639542",
+    "protocol": "Independent model-agent author blind to implementation; test results not used for parser tuning."
+  },
+  "answerable_n": 46,
+  "answerable_accuracy": 0.8043478260869565,
+  "abstention_required_n": 14,
+  "abstention_accuracy": 1.0
+}

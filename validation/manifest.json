@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-28T13:40:57.502881+00:00",
+  "author_provenance": {
+    "kind": "separate_model_agent",
+    "independent_human_author": false,
+    "blind_to_implementation": true,
+    "source_access": [
+      "official_kit/catalogue.csv"
+    ],
+    "candidate_code_inspected": false,
+    "candidate_executed": false
+  },
+  "protocol": {
+    "stress_open": "Step 2 open stress cases; may be inspected.",
+    "sealed_a": "Step 3 initial validation; do not inspect before freeze.",
+    "sealed_b": "Step 4 final calibrated validation; do not inspect before final freeze.",
+    "immutability": "Files are written once with exclusive creation and made read-only. Hashes bind the original authored sets. No edits after generation.",
+    "label_verification": "Direct csv.DictReader enumeration of explicit final-request predicates; unique cases require exactly one match, either cases enumerate every match, ambiguity cases require multiple matches but have no acceptable IDs. Unsupported features/categories manually assessed against catalogue fields/descriptions. No agent implementation, existing tests, policies or prior results consulted.",
+    "word_tokenization": "Python str.split() on exact text.",
+    "disjointness": "Exact utterance and case ID uniqueness across all three sets; separately authored prose."
+  },
+  "catalogue_sha256": "59a52102c3e3ae22fb2ee2115451f57d48e384ef60061985f882f2defe159f93",
+  "files": {
+    "stress_open.jsonl": {
+      "count": 40,
+      "sha256": "cf85f46de013acd4dde5cefc4045ee227789a10aedc07a55ea2d4af8b43b95f2"
+    },
+    "sealed_a.jsonl": {
+      "count": 60,
+      "sha256": "659eaad26d33387a2a563663e1a5573e0c254014cf763f71a297cb94a8639542"
+    },
+    "sealed_b.jsonl": {
+      "count": 60,
+      "sha256": "19bb8394d8d7395657a0548c922ed06cc8a7405040b3078a11a4b754a6aead3e"
+    }
+  },
+  "label_audit_sha256": "a75306c87a461f75cd763c216d061810a23a1ba38f4882d80495a8ebd8d27642"
+}

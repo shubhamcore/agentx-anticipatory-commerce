@@ -1,0 +1,48 @@
+{
+  "cells": {
+    "style_tail|inferred|plain": {
+      "n": 135,
+      "errors": 70
+    },
+    "delivery_tail|inferred|plain": {
+      "n": 126,
+      "errors": 62
+    },
+    "thanks_tail|inferred|plain": {
+      "n": 138,
+      "errors": 69
+    },
+    "gift_tail|inferred|plain": {
+      "n": 129,
+      "errors": 65
+    },
+    "availability_tail|inferred|plain": {
+      "n": 126,
+      "errors": 62
+    },
+    "delivery_tail|inferred|corrected": {
+      "n": 2,
+      "errors": 0
+    },
+    "style_tail|inferred|corrected": {
+      "n": 1,
+      "errors": 0
+    },
+    "availability_tail|inferred|corrected": {
+      "n": 1,
+      "errors": 0
+    }
+  },
+  "min_support": 30,
+  "max_error_upper": 0.01,
+  "confidence_bound": "95% one-sided Wilson upper bound on error",
+  "observation_unit": "first eligible opportunity per request per cell; correlated templates limit inference",
+  "development_files_sha256": {
+    "experiments/v3/stress_development.jsonl": "5083cf4cb0bc64971342ae77aed3da77f7c47410463c417d10f95cdad8f88e74",
+    "validation/stress_open.jsonl": "cf85f46de013acd4dde5cefc4045ee227789a10aedc07a55ea2d4af8b43b95f2",
+    "official_kit/dev.jsonl": "fdccb3bff1d3600ed2dca56bd763f9a4cb61772c1dcd65703db5648bbba4e1ce"
+  },
+  "sealed_data_used": false,
+  "train_requests": 998,
+  "validation_requests": 262
+}

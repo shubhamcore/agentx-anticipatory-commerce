@@ -1,0 +1,16 @@
+{
+  "linguistic_parser_unchanged_between_a_and_b": true,
+  "exact_utterance_overlap": {
+    "stress_open_sealed_a": 0,
+    "stress_open_sealed_b": 0,
+    "sealed_a_sealed_b": 0
+  },
+  "public_utterance_overlap": {
+    "stress_open": 0,
+    "sealed_a": 0,
+    "sealed_b": 0
+  },
+  "author": "independent model agent blind to implementation; not a human author",
+  "sealed_a_used_to_tune_parser": false,
+  "sealed_a_or_b_used_to_fit_calibration": false
+}

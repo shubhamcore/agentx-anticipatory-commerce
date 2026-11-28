@@ -1,0 +1,45 @@
+[
+  {
+    "title": "Why commit? Why wait?",
+    "kind": "intro",
+    "narration": "AgentX is a streaming commerce experiment. It predicts shopping filters and prepares candidates while words arrive. This version investigates why an early product should be displayed or withheld, using explicit gates, independent test authorship, and empirical calibration. The current evidence does not establish a policy that combines reliable positive earliness with protection against arbitrary delayed corrections."
+  },
+  {
+    "title": "A counted and auditable pipeline",
+    "kind": "architecture",
+    "narration": "The agent derives vocabulary from the catalogue, then uses counted searches for product retrieval. It checks category, colour, size, brand, price, and model names. Early release requires one retrieved candidate, sufficient evidence, resolved cues, and a recognized closing frame. Candidate probability and its error bound are separate from lexical confidence."
+  },
+  {
+    "title": "Calibrated trace: waiting is justified",
+    "kind": "trace",
+    "narration": "This is actual output from the calibrated agent. A product is prepared before completion, but the risk gate rejects display. The trace records the reference sample size, estimated correctness, error bound, and exact wait reason. When the shopper changes size, preparation updates. The completed request is checked before returning the final product.",
+    "trace": 0
+  },
+  {
+    "title": "Heuristic trace: a wrong early display",
+    "kind": "trace",
+    "narration": "The same request exposes the heuristic comparison. It can commit before the shopper finishes, but the later size correction invalidates that earlier display. A correct final answer cannot erase the wrong commit from the official score. We retain this failure rather than presenting final accuracy as proof of safe anticipation.",
+    "trace": 1
+  },
+  {
+    "title": "Ambiguity: ask for clarification",
+    "kind": "trace",
+    "narration": "This request does not identify a unique product. The agent abstains and reports that several exact products remain. Title and model names are supported when stated. Unsupported mandatory requirements can also require clarification. This avoids turning incomplete or unfamiliar requests into arbitrary product answers, though abstention reduces official accuracy when the evaluator expects a target.",
+    "trace": 2
+  },
+  {
+    "title": "Public evidence and the trade-off",
+    "kind": "results",
+    "narration": "On three hundred official public development requests, the final policy returns two hundred ninety three correct final answers. It has zero wrong early displays, but also zero earliness, scoring about thirty nine point zero six against baseline twenty. Broader generated stress found four hundred wrong displays for the earlier heuristic. The calibrated model rejects those observed early release contexts."
+  },
+  {
+    "title": "Separate authorship and frozen tests",
+    "kind": "limits",
+    "narration": "A separate model agent authored tests without seeing the implementation. Initial sealed set A scored fifty one of sixty with two wrong early displays. Final calibrated set B scored fifty six of sixty with none. The sets differ, so this is not a causal before and after comparison. Neither set was used to tune the parser or fit calibration."
+  },
+  {
+    "title": "Reproduce, inspect, and challenge",
+    "kind": "closing",
+    "narration": "Eighty three regression tests, source and data hashes, failed cases, and reproduction scripts are included. Calibration improved development validation error, but the independent probability sample has only three eligible opportunities. Hidden competition performance is unknown. The repository documents the unresolved early commitment objective, rather than claiming a ninety point grade or a solved zero risk system."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "dataset": "independent sealed B; evaluation only",
+  "matched_cohort": true,
+  "lexical_raw_as_probability": {
+    "n": 3,
+    "brier": 0.9027,
+    "ece_10_bins": 0.9500000000000001
+  },
+  "calibrated_probability": {
+    "n": 3,
+    "brier": 0.25,
+    "ece_10_bins": 0.5
+  },
+  "note": "Small independent cohort and distribution shift; no refitting based on these results."
+}

@@ -1,0 +1,2 @@
+# Python 3.9+; runtime, tests, benchmarks and HTML demo use standard library only.
+# No pip install required. PDF/video regeneration has separate optional tooling.

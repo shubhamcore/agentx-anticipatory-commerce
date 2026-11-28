@@ -1,0 +1,82 @@
+{
+  "n": 1040,
+  "accuracy": 1.0,
+  "wrong_commits": 0,
+  "early_words": 0.0,
+  "requests_early": 0,
+  "searches": 1.0,
+  "by_tag": {
+    "ambiguity": {
+      "n": 80,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "availability": {
+      "n": 160,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "delivery": {
+      "n": 160,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "for_context": {
+      "n": 160,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "gift": {
+      "n": 160,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "late_correction": {
+      "n": 480,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "positive_control": {
+      "n": 480,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "style": {
+      "n": 160,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    },
+    "thanks": {
+      "n": 160,
+      "accuracy": 1.0,
+      "wrong_commits": 0,
+      "early_words": 0.0,
+      "requests_early": 0,
+      "searches": 1.0
+    }
+  }
+}

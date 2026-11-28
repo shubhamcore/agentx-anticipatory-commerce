@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+official_kit/
+tmp/
+submission/team_details.json
+Drive_Upload/
+*.wav
+PUBLICATION_READY.json
