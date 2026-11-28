@@ -1,0 +1,24 @@
+{
+  "unit": "first eligible candidate per request",
+  "validation_opportunities": 192,
+  "covered": 192,
+  "cells": [
+    {
+      "cell": "availability_tail|plain",
+      "n": 96,
+      "errors": 72,
+      "predicted_error": 0.7487046632124352,
+      "brier_sum": 18.000161078149752
+    },
+    {
+      "cell": "thanks_tail|plain",
+      "n": 96,
+      "errors": 72,
+      "predicted_error": 0.7487046632124352,
+      "brier_sum": 18.000161078149752
+    }
+  ],
+  "brier": 0.18750167789739325,
+  "weighted_absolute_cell_gap": 0.0012953367875647714,
+  "limitations": "Correlated synthetic endings impose the error prevalence. Bounds treat requests as independent and are optimistic."
+}

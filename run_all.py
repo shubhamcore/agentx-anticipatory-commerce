@@ -3,9 +3,9 @@ from pathlib import Path
 import os,subprocess,sys
 ROOT=Path(__file__).resolve().parent;os.chdir(ROOT)
 commands=[['scripts/fetch_official_kit.py'],['-m','unittest','discover','-s','tests','-q'],
-          ['scripts/audit_protocol.py'],
-          ['official_kit/evaluate.py','--agent','submission_agent.py','--log','outputs/reproduced_public_dev.jsonl']]
+          ['scripts/audit_protocol.py'],['scripts/verify_v5.py'],
+          ['official_kit/evaluate.py','--agent','submission_v5.py','--log','outputs/reproduced_public_dev.jsonl']]
 for args in commands:
     print('Running:', ' '.join(args),flush=True)
     subprocess.run([sys.executable,*args],check=True)
-print('Historical sealed results are retained. See EVALUATION.md for v4 protocol diagnostics; human validation is pending.')
+print('Historical sealed results are retained. See EVALUATION.md for V5 protocol diagnostics in outputs/v5; human validation is pending.')
