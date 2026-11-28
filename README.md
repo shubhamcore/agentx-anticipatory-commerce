@@ -1,25 +1,24 @@
-# AgentX V6 | Anticipatory commerce
+# AgentX V7 | Anticipatory commerce
 
-V6 handles late measured-size clauses and explicitly excluded product models. The official entry point is **submission_v6.py**. It updates constraints with every word and displays a product only when the evaluator calls finish().
+AgentX interprets evolving shopping requirements and retrieves products through the official counted search interface. V7 adds explicit revision phrases, price-range parsing, shorter catalogue model names and better separation of model and category terms. The competition entry is **submission_v7.py**.
 
-| Evidence | V5 | V6 |
+| Evidence | V6 | V7 |
 |---|---:|---:|
-| Official public-dev answers | 300/300 | 300/300 |
+| Public-dev correct final answers | 300/300 | 300/300 |
 | Public-dev wrong commits | 0 | 0 |
-| Public-dev mean words early | 0 | 0 |
+| Mean words early | 0 | 0 |
 | Official public-dev score | 40.00 | 40.00 |
-| Model-authored late-constraint regression | 3/6 | 6/6 |
-| All model-authored regressions | 147/160 | 151/160 |
+| Exposed model-authored regression | 151/160 | 160/160 |
 
-The optional prepare_early=True app mode performs a counted category search before all constraints arrive. It reuses cached rows across size changes and repeats the search if the category changes. Prefetch added one lookup across 300 public requests, so the official default defers the query. An experimental text sign-off rule made 144 wrong commits on 192 synthetic matched-prefix requests. Both V6 release modes made zero. Human validation remains pending.
+The two-word stability rule earned 0.49 words early on public dev but made seven wrong commits and scored 39.7481. The four-word and sign-off rules earned zero public earliness and each made 144 wrong commits in the matched-prefix stress set. The V7 default displays at completion. The optional application prefetch mode may retrieve products earlier and reuse counted results after a correction.
 
 ~~~sh
 python scripts/fetch_official_kit.py
 python run_all.py
-python scripts/benchmark_v6.py
-python official_kit/evaluate.py --agent submission_v6.py
+python scripts/benchmark_v7.py
+python official_kit/evaluate.py --agent submission_v7.py
 ~~~
 
-[Full results](outputs/v6/REPORT.md) · [Metrics by category](outputs/v6/comparison.json) · [Architecture](submission/v6/ARCHITECTURE.md) · [Submission materials](submission/v6/) · [Human collection](human_validation/INSTRUCTIONS.md)
+[Benchmark report](outputs/v7/REPORT.md) · [Architecture](submission/v7/ARCHITECTURE.md) · [Submission materials](submission/v7/) · [Human validation collection](human_validation/INSTRUCTIONS.md)
 
-V5 is preserved on archive/v5. Versioned outputs and demos retain their original evaluation context.
+V6 remains available on archive/v6. The exposed test suite informed the parser changes. Human validation is pending.

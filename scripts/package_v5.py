@@ -10,7 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("--out", type=Path, default=None)
-parser.add_argument("--version", choices=["v5", "v6"], default="v5")
+parser.add_argument("--version", choices=["v5", "v6", "v7"], default="v5")
 args = parser.parse_args()
 version = args.version
 if args.out is None:

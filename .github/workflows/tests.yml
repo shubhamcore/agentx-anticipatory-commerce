@@ -13,3 +13,4 @@ jobs:
       - run: python scripts/audit_protocol.py
       - run: python scripts/verify_v5.py
       - run: python scripts/verify_v6.py
+      - run: python scripts/verify_v7.py
