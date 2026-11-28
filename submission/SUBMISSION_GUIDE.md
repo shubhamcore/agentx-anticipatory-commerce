@@ -1,36 +1,29 @@
 # Submission checklist
 
-## Required folder contents
+## Required Google Drive folder
 
-Upload the abstract (maximum 500 words), three-minute demo video, actual code
-repository link and official public-dev outputs into one Google Drive folder.
-The architecture note and benchmark evidence support the judging scorecard.
-The source ZIP is supplementary and does not replace the repository URL.
+Place the abstract (maximum 500 words), three-minute demo, actual GitHub
+repository link and official public-dev outputs together in one folder. Add the
+one-page architecture and benchmark report as supporting evidence. A source ZIP
+does not replace the repository link.
 
-## Team fields to complete later
+## Team details deferred
 
-Fill the registered team name, Team ID and team leader in team_details.json.
+Fill team name, Team ID and registered leader in team_details.json when available.
 Repository: https://github.com/shubhamcore/agentx-anticipatory-commerce
-The publishing script verifies this URL after push. Supply the final Google
-Drive folder URL after uploading and checking evaluator access.
+The final Google Drive folder URL and access check remain team actions.
 
-## Final review
+## Review the selected policy
 
-Watch the entire demo and understand the current zero-earliness limitation.
-The video is a synthesized narration of real traces, not live speech recognition.
-Verify that code, reported results and the selected policy agree. Test repository
-and Drive access while signed out. Preserve the submission confirmation.
+The default now requires explicit shopper confirmation for early display.
+Ordinary public-dev earliness is zero. The four-word protocol result is synthetic
+and conditional on unchanged confirmed requirements. The 200 post-confirmation
+wrong displays are reported. Human validation is prepared, not completed.
 
-## Submit through the competition portal
+## Submission action
 
 Only the registered team leader submits the Drive folder link through the
-official Techfest portal. The supplied brief states 30 November 2026, 11:59 PM IST.
-Check the portal for updates before submitting. No portal submission has been
-performed. Team details were intentionally left blank at the user's request.
-
-## Reproduction
-
-Run python run_all.py. The public repository excludes organizer files; run
-scripts/fetch_official_kit.py to retrieve and hash-verify the public starter kit.
-The local submission ZIP may include the original kit for the competition's
-reproduction convenience. Its ownership remains with the organizer.
+Techfest portal. The supplied brief states 30 November 2026, 11:59 PM IST;
+check the portal for changes. No competition-portal submission has been made.
+Review the updated video and documents before uploading. Team identities remain
+blank by request; no real human test data have been uploaded.

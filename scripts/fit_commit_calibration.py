@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'official_kit'))
 from submission_agent import Agent
 from evaluate import Tools
-from agentx.calibration import cell_key,RiskCalibrator
+from agentx.calibration import cell_key,RiskCalibrator,source_fingerprint
 
 def metrics(observations,model):
     pairs=[]
@@ -54,6 +54,7 @@ def main():
         key=cell_key(row['family'],row['raw'],row['corrected']);cell=counts.setdefault(key,{'n':0,'errors':0})
         cell['n']+=1;cell['errors']+=not row['correct']
     model={'cells':counts,'min_support':30,'max_error_upper':.01,'confidence_bound':'95% one-sided Wilson upper bound on error',
+           'runtime_fingerprint':source_fingerprint(ROOT),
            'observation_unit':'first eligible opportunity per request per cell; correlated templates limit inference',
            'development_files_sha256':hashes,'sealed_data_used':False,'train_requests':len(train),'validation_requests':len(val)}
     folder=ROOT/'models';folder.mkdir(exist_ok=True);path=folder/'commit_risk.json'
@@ -63,6 +64,7 @@ def main():
             'validation_candidate_observations':len(validation),'metrics':metrics(validation,fitted),
             'allowed_cells':[key for key,c in counts.items() if fitted.predict(*decode(key))['allowed']],
             'note':'Development split for calibration only; parser had seen development sets. Neither independent sealed set used to fit.'}
+    report['runtime_fingerprint']=source_fingerprint(ROOT)
     (ROOT/'outputs'/'calibration_report.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     (ROOT/'outputs'/'calibration_validation_observations.jsonl').write_text('\n'.join(json.dumps(r) for r in validation)+'\n',encoding='utf8')
     print(json.dumps(report,indent=2))

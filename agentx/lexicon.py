@@ -58,6 +58,7 @@ CATEGORY_SYNONYMS: Dict[str, List[str]] = {
     "hoodie": ["hoodies", "hoodie"], "hooded sweatshirt": ["hoodies", "hoodie"],
     "trackpants": ["track pants"], "trackpant": ["track pants"],
     "headset": ["headphones"], "wrist watch": ["watches", "watch"],
+    "wristwatch": ["watches", "watch"], "wristwatches": ["watches", "watch"],
     "t shirts": ["t-shirt", "t-shirts"],
     "sneaker": ["sneakers", "sneaker"], "trainer": ["trainers", "sneakers"],
     "kicks": ["sneakers"], "runner": ["running shoes"], "runners": ["running shoes"],

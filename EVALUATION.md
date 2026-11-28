@@ -1,53 +1,55 @@
-# Evaluation protocol and reproducibility
+# v4 evaluation and reproduction
 
-The work proceeded in order:
+The official evaluate.py, search.py and catalogue remain unchanged. All 300 public
+development requests were rerun. Default confirmed mode: 300/300 final answers,
+0 wrong early displays, 0.00 words early,
+score 39.9933, searches/request 1.0033.
+The official baseline scores 20.00.
 
-1. A closing-frame heuristic achieved positive public-dev earliness. Its original
-   24 delayed-size-correction cases did not trigger those frames.
-2. 1,040 new development stress cases exposed 400 wrong early displays and 80
-   ambiguity errors. A separately authored 40-case open set exposed further
-   correction, model-name and unsupported-request problems. Parser repairs used
-   those open development cases, not either sealed set.
-3. Runtime source was frozen before opening independent A. It scored 51/60,
-   with two wrong early displays and no successful earliness. Failures were retained.
-4. Risk calibration used only generated development, the open 40 cases, and a
-   deterministic 180-request public-dev subset. A request-level 998/262 split
-   supplied training and calibration validation. A new source/model freeze then
-   preceded independent B: 56/60, zero wrong early displays, zero earliness.
+The seven v3 failures were five preferred-synonym alternatives, one stale category
+word misread as a model after a correction, and an absent wristwatch alias.
+See docs/RANKING.md. Public dev influenced these repairs; 300/300 is development
+evidence, not an untouched hidden-test estimate.
 
-The linguistic parser/model vocabulary hashes are unchanged between A and B.
-The commit policy gained the calibration gate and fitted development counts.
-No sealed request or label was used to fit those counts. See outputs/protocol_audit.json.
+## Early-display scope
 
-Both sealed sets have 46 answerable cases and 14 required abstentions, but the
-requests differ. Answerable accuracy is 37/46 on initial A and 42/46 on final B.
-Those are separate measurements, not proof of a causal accuracy improvement.
+The original 1,040 generated cases contain 480 late corrections, 480 controls and
+80 ambiguities. v3's heuristic made 400 wrong displays. The v4 confirmed policy
+makes 0 on this set and earns zero earliness there.
+No shopper confirmation was supplied in those requests.
 
-Author provenance: a separate model agent with catalogue/interface access only.
-The cases are independently authored relative to the implementation, not human
-authored. Exact utterance overlaps among all three authored sets and public dev
-are zero. Shared catalogue values and conceptual overlap remain. All results are
-local evidence; organizer hidden performance is unknown.
+In 200 separately generated confirmation-protocol cases, unchanged intent gives
+100% final accuracy,
+0 wrong displays and
+4.00 words of mean earliness.
+In 200 requests changed after confirmation, final accuracy is
+100%, but there are
+200 wrong earlier displays. The invalidated confirmation is flagged;
+the original penalty cannot be erased. These sets must be reported separately.
 
-## Commands
+This is a changed interaction contract, not a solution for unknown arbitrary
+continuations or ordinary-request early commitment. The default official-dev
+earliness remains zero.
+
+## Human and previous model-authored validation
+
+Zero human-written requests have been collected. The collection form, private
+storage, label-review requirements and author-disjoint split tool are ready.
+The seven transport/validation tests use synthetic fixtures and are not human data.
+
+The open 40-case model set and earlier 60-case A/B sets are exposed regression
+data. Their new runs are labelled accordingly. Historical v3 sealed results and
+hashes remain unchanged; they do not validate v4 as an unseen implementation.
+No independent human or organizer hidden test has been run for v4.
+
+## Reproduce
 
 ```sh
-python scripts/fetch_official_kit.py
-python -m unittest discover -s tests -q
-python scripts/audit_protocol.py
-python official_kit/evaluate.py --agent submission_agent.py --log outputs/reproduced_public_dev.jsonl
-python scripts/v3_stress.py --data validation/sealed_b.jsonl --out reproduced_independent_b
-python scripts/v3_stress.py --out reproduced_generated
+python run_all.py
+python scripts/benchmark_v4.py
 ```
 
-The last two commands reproduce already-exposed evaluation data. They do not
-create new unseen tests. One-shot freeze scripts refuse to overwrite original
-results. The initial pre-calibration source checkpoint is retained separately.
-
-The official dev reference baseline scores 20.00. The final calibrated policy
-scores approximately 39.06, with 293/300 correct final answers and no early points.
-Final abstention is counted as incorrect by the official evaluator when it expects
-a target; it is scored as correct only in separately labelled ambiguity tests.
-
-Do not merge answerable accuracy, abstention accuracy, and early-display error
-into one favourable headline. Their denominators and roles differ.
+The v4 release freeze records the exact runtime, fitted model and benchmark hash.
+The benchmark includes every official request, baseline and policy comparison,
+separate stress/confirmation diagnostics and per-request logs. Human data remain
+private and cannot be silently introduced as training or claimed as collected.

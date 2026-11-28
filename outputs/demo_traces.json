@@ -1,9 +1,9 @@
 [
   {
-    "label": "Calibrated wait",
-    "id": "conservative",
+    "label": "Shopper confirms",
+    "id": "confirmed",
     "source": "actual agent trace; demonstration input",
-    "text": "Strydo green Drift running shoes size 7 under 8000 if you have it actually size 8",
+    "text": "Strydo green Drift running shoes size 7 under 8000 confirm these requirements thank you very much",
     "words": [
       "Strydo",
       "green",
@@ -14,13 +14,13 @@
       "7",
       "under",
       "8000",
-      "if",
+      "confirm",
+      "these",
+      "requirements",
+      "thank",
       "you",
-      "have",
-      "it",
-      "actually",
-      "size",
-      "8"
+      "very",
+      "much"
     ],
     "trace": [
       {
@@ -42,7 +42,10 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 1,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -52,34 +55,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": false
           },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "understood_requirements",
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "green",
@@ -101,7 +91,10 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 2,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -111,34 +104,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": false
           },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "understood_requirements",
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "Drift",
@@ -160,9 +140,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 3,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -172,34 +155,20 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "running",
@@ -221,9 +190,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": [
           "running"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 4,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -233,34 +205,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": false,
             "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
             "token_boundary",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "shoes",
@@ -283,9 +242,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 4,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 5,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -295,34 +257,20 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.98,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "size",
@@ -345,9 +293,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 4,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 5,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -357,35 +308,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": false,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.98,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
             "no_open_correction_or_filter",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "7",
@@ -409,44 +346,33 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 6,
         "action": "WAIT",
         "stopping": {
-          "eligible": false,
+          "eligible": true,
           "checks": {
             "evidence": true,
             "unique_retrieved_candidate": true,
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "under",
@@ -470,9 +396,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 6,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -482,33 +411,19 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": false,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
             "no_open_correction_or_filter",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "8000",
@@ -533,47 +448,36 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
         "action": "WAIT",
         "stopping": {
-          "eligible": false,
+          "eligible": true,
           "checks": {
             "evidence": true,
             "unique_retrieved_candidate": true,
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
-        "word": "if",
+        "word": "confirm",
         "filters": {
           "category": "running shoes",
           "colour": "green",
@@ -595,47 +499,36 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
         "action": "WAIT",
         "stopping": {
-          "eligible": false,
+          "eligible": true,
           "checks": {
             "evidence": true,
             "unique_retrieved_candidate": true,
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
-        "word": "you",
+        "word": "these",
         "filters": {
           "category": "running shoes",
           "colour": "green",
@@ -657,9 +550,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
         "action": "WAIT",
         "stopping": {
           "eligible": true,
@@ -669,33 +565,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "empirical_error_bound_too_high"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
+        "candidate_confidence": null,
         "irreversible_commit": null,
-        "candidate_confidence": 0.5078740157480315,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
-        "word": "have",
+        "word": "requirements",
         "filters": {
           "category": "running shoes",
           "colour": "green",
@@ -717,959 +601,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": true,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
-          },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "empirical_error_bound_too_high"
-          ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": 0.5078740157480315,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "it",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 4,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": true,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
-          },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "empirical_error_bound_too_high"
-          ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": 0.5078740157480315,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "actually",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 5,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": false,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
-          },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "no_open_correction_or_filter",
-            "empirical_error_bound_too_high"
-          ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "size",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 6,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": false,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
-          },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "no_open_correction_or_filter",
-            "empirical_error_bound_too_high"
-          ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "8",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "8",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0002",
-        "event": "REVISE",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 0,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|corrected",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      }
-    ],
-    "final": "P0002",
-    "target": null,
-    "correct": true,
-    "searches": 1,
-    "final_reason": "all_observed_constraints_checked",
-    "metrics": {
-      "early_words": 0,
-      "commits": []
-    }
-  },
-  {
-    "label": "Risky heuristic",
-    "id": "heuristic",
-    "source": "actual agent trace; demonstration input",
-    "text": "Strydo green Drift running shoes size 7 under 8000 if you have it actually size 8",
-    "words": [
-      "Strydo",
-      "green",
-      "Drift",
-      "running",
-      "shoes",
-      "size",
-      "7",
-      "under",
-      "8000",
-      "if",
-      "you",
-      "have",
-      "it",
-      "actually",
-      "size",
-      "8"
-    ],
-    "trace": [
-      {
-        "word": "Strydo",
-        "filters": {
-          "brand": "strydo"
-        },
-        "confidence": 1.0,
-        "searches": 0,
-        "candidate_count": null,
-        "proposal": null,
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 0,
-        "gates": {
-          "category_known": false,
-          "cache_covers_query": false,
-          "unique_candidate": false,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": null,
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "green",
-        "filters": {
-          "colour": "green",
-          "brand": "strydo"
-        },
-        "confidence": 1.0,
-        "searches": 0,
-        "candidate_count": null,
-        "proposal": null,
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 0,
-        "gates": {
-          "category_known": false,
-          "cache_covers_query": false,
-          "unique_candidate": false,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": null,
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "Drift",
-        "filters": {
-          "colour": "green",
-          "brand": "strydo"
-        },
-        "confidence": 1.0,
-        "searches": 0,
-        "candidate_count": null,
-        "proposal": null,
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 1,
-        "gates": {
-          "category_known": false,
-          "cache_covers_query": false,
-          "unique_candidate": false,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "running",
-        "filters": {
-          "colour": "green",
-          "brand": "strydo"
-        },
-        "confidence": 1.0,
-        "searches": 0,
-        "candidate_count": null,
-        "proposal": null,
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 2,
-        "gates": {
-          "category_known": false,
-          "cache_covers_query": false,
-          "unique_candidate": false,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "running"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
-            "no_conflicting_mentions": true,
-            "token_boundary": false,
-            "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 1.0,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
-            "token_boundary",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|exact|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "shoes",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "brand": "strydo"
-        },
-        "confidence": 0.98,
-        "searches": 1,
-        "candidate_count": 4,
-        "proposal": null,
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 0,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": false,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.98,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "size",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "brand": "strydo"
-        },
-        "confidence": 0.98,
-        "searches": 1,
-        "candidate_count": 4,
-        "proposal": null,
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 1,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": false,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": false,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.98,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
-            "no_open_correction_or_filter",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "7",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo"
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "PROPOSE",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 0,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "under",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo"
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 1,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": false,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "no_open_correction_or_filter",
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "8000",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 0,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "if",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 1,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": false,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
-          },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
-          ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
-        },
-        "irreversible_commit": null,
-        "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "you",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 2,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
         "action": "COMMIT",
         "stopping": {
           "eligible": true,
@@ -1679,94 +616,22 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "empirical_error_bound_too_high"
+            "explicit_current_requirements_confirmed"
           ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
+        "candidate_confidence": null,
         "irreversible_commit": "P0001",
-        "candidate_confidence": 0.5078740157480315,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability",
+        "confirmation_requested": true,
+        "prior_confirmation_invalidated": false,
         "commit": "P0001"
       },
       {
-        "word": "have",
-        "filters": {
-          "category": "running shoes",
-          "colour": "green",
-          "size": "7",
-          "brand": "strydo",
-          "max_price": 8000
-        },
-        "confidence": 0.96,
-        "searches": 1,
-        "candidate_count": 1,
-        "proposal": "P0001",
-        "event": "WAIT",
-        "release_state": "SPECULATIVE_ONLY",
-        "settled_words": 3,
-        "gates": {
-          "category_known": true,
-          "cache_covers_query": true,
-          "unique_candidate": true,
-          "lexical_confidence": true,
-          "stream_complete": false
-        },
-        "model_phrase": [
-          "drift"
-        ],
-        "action": "WAIT",
-        "stopping": {
-          "eligible": true,
-          "checks": {
-            "evidence": true,
-            "unique_retrieved_candidate": true,
-            "no_conflicting_mentions": true,
-            "token_boundary": true,
-            "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
-          },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
-          "reason_codes": [
-            "empirical_error_bound_too_high"
-          ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
-        },
-        "irreversible_commit": "P0001",
-        "candidate_confidence": 0.5078740157480315,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
-      },
-      {
-        "word": "it",
+        "word": "thank",
         "filters": {
           "category": "running shoes",
           "colour": "green",
@@ -1788,9 +653,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
         "action": "WAIT",
         "stopping": {
           "eligible": true,
@@ -1800,33 +668,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "empirical_error_bound_too_high"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
+        "candidate_confidence": null,
         "irreversible_commit": "P0001",
-        "candidate_confidence": 0.5078740157480315,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
-        "word": "actually",
+        "word": "you",
         "filters": {
           "category": "running shoes",
           "colour": "green",
@@ -1848,46 +704,36 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
         "action": "WAIT",
         "stopping": {
-          "eligible": false,
+          "eligible": true,
           "checks": {
             "evidence": true,
             "unique_retrieved_candidate": true,
             "no_conflicting_mentions": true,
             "token_boundary": true,
-            "no_open_correction_or_filter": false,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
           },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "no_open_correction_or_filter",
-            "empirical_error_bound_too_high"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": "P0001",
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": "P0001",
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
-        "word": "size",
+        "word": "very",
         "filters": {
           "category": "running shoes",
           "colour": "green",
@@ -1909,9 +755,497 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": "P0001",
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "much",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 7,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": "P0001",
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      }
+    ],
+    "final": "P0001",
+    "target": null,
+    "searches": 1,
+    "final_reason": "all_observed_constraints_checked",
+    "metrics": {
+      "early_words": 0,
+      "commits": []
+    }
+  },
+  {
+    "label": "Change after confirmation",
+    "id": "confirmed",
+    "source": "actual agent trace; demonstration input",
+    "text": "Strydo green Drift running shoes size 7 under 8000 confirm these requirements actually size 8",
+    "words": [
+      "Strydo",
+      "green",
+      "Drift",
+      "running",
+      "shoes",
+      "size",
+      "7",
+      "under",
+      "8000",
+      "confirm",
+      "these",
+      "requirements",
+      "actually",
+      "size",
+      "8"
+    ],
+    "trace": [
+      {
+        "word": "Strydo",
+        "filters": {
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 1,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": false
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "understood_requirements",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "green",
+        "filters": {
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 2,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": false
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "understood_requirements",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "Drift",
+        "filters": {
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 3,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "running",
+        "filters": {
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 2,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": [
+          "running"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 4,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": false,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "token_boundary",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "shoes",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 0.98,
+        "searches": 1,
+        "candidate_count": 4,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 4,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 5,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "size",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 0.98,
+        "searches": 1,
+        "candidate_count": 4,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 4,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 5,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": false,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "no_open_correction_or_filter",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "7",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo"
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "PROPOSE",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 6,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "under",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo"
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 6,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -1921,31 +1255,328 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": false,
-            "settled": true,
-            "recognized_closing_frame": true,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "availability_tail",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
             "no_open_correction_or_filter",
-            "empirical_error_bound_too_high"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "availability_tail|inferred|plain",
-            "support_requests": 126,
-            "candidate_confidence": 0.5078740157480315,
-            "error_upper_95": 0.5647148135294978,
-            "supported": true,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "empirical_error_bound_too_high"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": "P0001",
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "8000",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "confirm",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "these",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 2,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "requirements",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 3,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "COMMIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "explicit_current_requirements_confirmed"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": "P0001",
+        "confirmation_requested": true,
+        "prior_confirmation_invalidated": false,
+        "commit": "P0001"
+      },
+      {
+        "word": "actually",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 4,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": false,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "no_open_correction_or_filter",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": "P0001",
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "size",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 5,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": false,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "no_open_correction_or_filter",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": "P0001",
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "8",
@@ -1970,49 +1601,37 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 1,
         "model_phrase": [
           "drift"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 8,
         "action": "WAIT",
         "stopping": {
-          "eligible": false,
+          "eligible": true,
           "checks": {
             "evidence": true,
             "unique_retrieved_candidate": true,
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": true
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.96,
-          "ambiguous_slots": [],
           "reason_codes": [
-            "settled",
-            "recognized_closing_frame",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|corrected",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": "P0001",
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": "P0001",
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": true
       }
     ],
     "final": "P0002",
     "target": null,
-    "correct": true,
     "searches": 1,
     "final_reason": "all_observed_constraints_checked",
     "metrics": {
@@ -2022,7 +1641,7 @@
   },
   {
     "label": "Ask for clarification",
-    "id": "conservative",
+    "id": "confirmed",
     "source": "actual agent trace; demonstration input",
     "text": "I need running shoes size eight",
     "words": [
@@ -2051,7 +1670,10 @@
           "lexical_confidence": false,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 1,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -2061,35 +1683,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": false,
-            "recognized_closing_frame": false,
-            "lexical_evidence": false
+            "understood_requirements": false
           },
-          "family": "none",
-          "raw_confidence": 0.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
-            "settled",
-            "recognized_closing_frame",
-            "lexical_evidence",
-            "insufficient_calibration_support"
+            "understood_requirements",
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "need",
@@ -2108,7 +1716,10 @@
           "lexical_confidence": false,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 1,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -2118,34 +1729,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": false,
-            "lexical_evidence": false
+            "understood_requirements": false
           },
-          "family": "none",
-          "raw_confidence": 0.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
-            "recognized_closing_frame",
-            "lexical_evidence",
-            "insufficient_calibration_support"
+            "understood_requirements",
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "running",
@@ -2164,9 +1762,12 @@
           "lexical_confidence": false,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 0,
         "model_phrase": [
           "running"
         ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 2,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -2176,35 +1777,21 @@
             "no_conflicting_mentions": true,
             "token_boundary": false,
             "no_open_correction_or_filter": true,
-            "settled": true,
-            "recognized_closing_frame": false,
-            "lexical_evidence": false
+            "understood_requirements": true
           },
-          "family": "none",
-          "raw_confidence": 0.0,
-          "ambiguous_slots": [],
           "reason_codes": [
             "evidence",
             "unique_retrieved_candidate",
             "token_boundary",
-            "recognized_closing_frame",
-            "lexical_evidence",
-            "insufficient_calibration_support"
+            "explicit_confirmation_required"
           ],
-          "risk": {
-            "cell": "none|inferred|plain",
-            "support_requests": 0,
-            "candidate_confidence": null,
-            "error_upper_95": 1.0,
-            "supported": false,
-            "allowed": false,
-            "risk_limit": 0.01,
-            "reason": "insufficient_calibration_support"
-          }
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
         },
-        "irreversible_commit": null,
         "candidate_confidence": null,
-        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
       },
       {
         "word": "shoes",
@@ -2225,7 +1812,442 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
+        "retrieved_candidate_count": 79,
         "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 3,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "size",
+        "filters": {
+          "category": "running shoes"
+        },
+        "confidence": 0.98,
+        "searches": 1,
+        "candidate_count": 79,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 79,
+        "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 3,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": false,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "no_open_correction_or_filter",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      },
+      {
+        "word": "eight",
+        "filters": {
+          "category": "running shoes",
+          "size": "8"
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 20,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 20,
+        "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 4,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "understood_requirements": true
+          },
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "explicit_confirmation_required"
+          ],
+          "release_basis": "explicit_shopper_confirmation",
+          "risk_probability_claimed": false
+        },
+        "candidate_confidence": null,
+        "irreversible_commit": null,
+        "confirmation_requested": false,
+        "prior_confirmation_invalidated": false
+      }
+    ],
+    "final": null,
+    "target": null,
+    "searches": 1,
+    "final_reason": "multiple_exact_products",
+    "metrics": {
+      "early_words": 0,
+      "commits": []
+    }
+  },
+  {
+    "label": "Statistical gate waits",
+    "id": "conservative",
+    "source": "actual agent trace; demonstration input",
+    "text": "Strydo green Drift running shoes size 7 under 8000 confirm these requirements thank you very much",
+    "words": [
+      "Strydo",
+      "green",
+      "Drift",
+      "running",
+      "shoes",
+      "size",
+      "7",
+      "under",
+      "8000",
+      "confirm",
+      "these",
+      "requirements",
+      "thank",
+      "you",
+      "very",
+      "much"
+    ],
+    "trace": [
+      {
+        "word": "Strydo",
+        "filters": {
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 1,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": false,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 1.0,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "settled",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|exact|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "green",
+        "filters": {
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": null,
+        "ranking_preferred_slots": [],
+        "requirement_revision": 2,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": false,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 1.0,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "settled",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|exact|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "Drift",
+        "filters": {
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 3,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": false,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 1.0,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "settled",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|exact|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "running",
+        "filters": {
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 1.0,
+        "searches": 0,
+        "candidate_count": null,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 2,
+        "gates": {
+          "category_known": false,
+          "cache_covers_query": false,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 0,
+        "model_phrase": [
+          "running"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 4,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": false,
+            "unique_retrieved_candidate": false,
+            "no_conflicting_mentions": true,
+            "token_boundary": false,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 1.0,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "evidence",
+            "unique_retrieved_candidate",
+            "token_boundary",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|exact|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "shoes",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "brand": "strydo"
+        },
+        "confidence": 0.98,
+        "searches": 1,
+        "candidate_count": 4,
+        "proposal": null,
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": false,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 4,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 5,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -2267,11 +2289,13 @@
       {
         "word": "size",
         "filters": {
-          "category": "running shoes"
+          "category": "running shoes",
+          "colour": "green",
+          "brand": "strydo"
         },
         "confidence": 0.98,
         "searches": 1,
-        "candidate_count": 79,
+        "candidate_count": 4,
         "proposal": null,
         "event": "WAIT",
         "release_state": "SPECULATIVE_ONLY",
@@ -2283,7 +2307,12 @@
           "lexical_confidence": true,
           "stream_complete": false
         },
-        "model_phrase": null,
+        "retrieved_candidate_count": 4,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 5,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
@@ -2324,32 +2353,39 @@
         "confidence_kind": "lexical_out_with_separate_candidate_probability"
       },
       {
-        "word": "eight",
+        "word": "7",
         "filters": {
           "category": "running shoes",
-          "size": "8"
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo"
         },
         "confidence": 0.96,
         "searches": 1,
-        "candidate_count": 20,
-        "proposal": null,
-        "event": "WAIT",
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "PROPOSE",
         "release_state": "SPECULATIVE_ONLY",
         "settled_words": 0,
         "gates": {
           "category_known": true,
           "cache_covers_query": true,
-          "unique_candidate": false,
+          "unique_candidate": true,
           "lexical_confidence": true,
           "stream_complete": false
         },
-        "model_phrase": null,
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 6,
         "action": "WAIT",
         "stopping": {
           "eligible": false,
           "checks": {
-            "evidence": false,
-            "unique_retrieved_candidate": false,
+            "evidence": true,
+            "unique_retrieved_candidate": true,
             "no_conflicting_mentions": true,
             "token_boundary": true,
             "no_open_correction_or_filter": true,
@@ -2361,8 +2397,6 @@
           "raw_confidence": 0.96,
           "ambiguous_slots": [],
           "reason_codes": [
-            "evidence",
-            "unique_retrieved_candidate",
             "settled",
             "recognized_closing_frame",
             "insufficient_calibration_support"
@@ -2381,13 +2415,588 @@
         "irreversible_commit": null,
         "candidate_confidence": null,
         "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "under",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo"
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 6,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": false,
+            "settled": false,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "no_open_correction_or_filter",
+            "settled",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|inferred|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "8000",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 0,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": false,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "settled",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|inferred|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "confirm",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 1,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": false,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "settled",
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|inferred|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "these",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 2,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|inferred|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "requirements",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 3,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|inferred|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "thank",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 4,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": false,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": false,
+            "lexical_evidence": true
+          },
+          "family": "none",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "recognized_closing_frame",
+            "insufficient_calibration_support"
+          ],
+          "risk": {
+            "cell": "none|inferred|plain",
+            "support_requests": 0,
+            "candidate_confidence": null,
+            "error_upper_95": 1.0,
+            "supported": false,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "insufficient_calibration_support"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": null,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "you",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 5,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": true,
+            "lexical_evidence": true
+          },
+          "family": "thanks_tail",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "empirical_error_bound_too_high"
+          ],
+          "risk": {
+            "cell": "thanks_tail|inferred|plain",
+            "support_requests": 138,
+            "candidate_confidence": 0.5,
+            "error_upper_95": 0.569333265792023,
+            "supported": true,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "empirical_error_bound_too_high"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": 0.5,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "very",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 6,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": true,
+            "lexical_evidence": true
+          },
+          "family": "thanks_tail",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "empirical_error_bound_too_high"
+          ],
+          "risk": {
+            "cell": "thanks_tail|inferred|plain",
+            "support_requests": 138,
+            "candidate_confidence": 0.5,
+            "error_upper_95": 0.569333265792023,
+            "supported": true,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "empirical_error_bound_too_high"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": 0.5,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
+      },
+      {
+        "word": "much",
+        "filters": {
+          "category": "running shoes",
+          "colour": "green",
+          "size": "7",
+          "brand": "strydo",
+          "max_price": 8000
+        },
+        "confidence": 0.96,
+        "searches": 1,
+        "candidate_count": 1,
+        "proposal": "P0001",
+        "event": "WAIT",
+        "release_state": "SPECULATIVE_ONLY",
+        "settled_words": 7,
+        "gates": {
+          "category_known": true,
+          "cache_covers_query": true,
+          "unique_candidate": true,
+          "lexical_confidence": true,
+          "stream_complete": false
+        },
+        "retrieved_candidate_count": 1,
+        "model_phrase": [
+          "drift"
+        ],
+        "ranking_preferred_slots": [],
+        "requirement_revision": 7,
+        "action": "WAIT",
+        "stopping": {
+          "eligible": true,
+          "checks": {
+            "evidence": true,
+            "unique_retrieved_candidate": true,
+            "no_conflicting_mentions": true,
+            "token_boundary": true,
+            "no_open_correction_or_filter": true,
+            "settled": true,
+            "recognized_closing_frame": true,
+            "lexical_evidence": true
+          },
+          "family": "thanks_tail",
+          "raw_confidence": 0.96,
+          "ambiguous_slots": [],
+          "reason_codes": [
+            "empirical_error_bound_too_high"
+          ],
+          "risk": {
+            "cell": "thanks_tail|inferred|plain",
+            "support_requests": 138,
+            "candidate_confidence": 0.5,
+            "error_upper_95": 0.569333265792023,
+            "supported": true,
+            "allowed": false,
+            "risk_limit": 0.01,
+            "reason": "empirical_error_bound_too_high"
+          }
+        },
+        "irreversible_commit": null,
+        "candidate_confidence": 0.5,
+        "confidence_kind": "lexical_out_with_separate_candidate_probability"
       }
     ],
-    "final": null,
+    "final": "P0001",
     "target": null,
-    "correct": true,
     "searches": 1,
-    "final_reason": "multiple_exact_products",
+    "final_reason": "all_observed_constraints_checked",
     "metrics": {
       "early_words": 0,
       "commits": []

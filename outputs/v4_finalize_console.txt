@@ -1,0 +1,38 @@
+Running: scripts/fit_commit_calibration.py
+{
+  "train_requests": 998,
+  "validation_requests": 262,
+  "train_candidate_observations": 659,
+  "validation_candidate_observations": 171,
+  "metrics": {
+    "lexical_raw_as_candidate_probability": {
+      "n": 171,
+      "brier": 0.39918245614035086,
+      "ece_10_bins": 0.39087719298245616
+    },
+    "calibrated_candidate_probability": {
+      "n": 171,
+      "brier": 0.2505759544599736,
+      "ece_10_bins": 0.06072973463456384
+    }
+  },
+  "allowed_cells": [],
+  "note": "Development split for calibration only; parser had seen development sets. Neither independent sealed set used to fit.",
+  "runtime_fingerprint": "74ad0a53cd448d34ff632efc39c3bffb2f3e723e4d212c4537bd2696b5532226"
+}
+----------------------------------------------------------------------
+Ran 107 tests in 10.470s
+
+OK
+
+Running: scripts/benchmark_v4.py
+official confirmed {'accuracy': 1.0, 'wrong_commits': 0, 'early_words': 0.0, 'score': 39.99333333333333}
+official conservative {'accuracy': 1.0, 'wrong_commits': 0, 'early_words': 0.0, 'score': 39.99333333333333}
+official heuristic {'accuracy': 1.0, 'wrong_commits': 0, 'early_words': 0.22333333333333333, 'score': 40.88753364338807}
+original_delayed_correction_stress {'n': 1040, 'accuracy': 1.0, 'wrong_commits': 0, 'early_words': 0.0}
+model_authored_open_regression {'n': 40, 'accuracy': 1.0, 'wrong_commits': 0, 'early_words': 0.0}
+model_authored_a_exposed_regression {'n': 60, 'accuracy': 0.85, 'wrong_commits': 0, 'early_words': 0.0}
+model_authored_b_exposed_regression {'n': 60, 'accuracy': 0.9333333333333333, 'wrong_commits': 0, 'early_words': 0.0}
+confirmation_respected {'n': 200, 'accuracy': 1.0, 'wrong_commits': 0, 'early_words': 4.0}
+post_confirmation_change {'n': 200, 'accuracy': 1.0, 'wrong_commits': 200, 'early_words': 0.0}
+v4 benchmark and exact runtime/model freeze completed.

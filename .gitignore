@@ -8,3 +8,5 @@ submission/team_details.json
 Drive_Upload/
 *.wav
 PUBLICATION_READY.json
+human_private/
+dist/

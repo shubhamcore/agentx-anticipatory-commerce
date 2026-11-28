@@ -13,7 +13,7 @@
       "errors": 69
     },
     "gift_tail|inferred|plain": {
-      "n": 129,
+      "n": 130,
       "errors": 65
     },
     "availability_tail|inferred|plain": {
@@ -36,6 +36,7 @@
   "min_support": 30,
   "max_error_upper": 0.01,
   "confidence_bound": "95% one-sided Wilson upper bound on error",
+  "runtime_fingerprint": "74ad0a53cd448d34ff632efc39c3bffb2f3e723e4d212c4537bd2696b5532226",
   "observation_unit": "first eligible opportunity per request per cell; correlated templates limit inference",
   "development_files_sha256": {
     "experiments/v3/stress_development.jsonl": "5083cf4cb0bc64971342ae77aed3da77f7c47410463c417d10f95cdad8f88e74",

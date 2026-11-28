@@ -1,36 +1,39 @@
-# AgentX: Auditable Anticipatory Commerce
+# AgentX: Requirement-Confirmed Commerce
 
-AgentX explores how a shopping assistant can prepare a product before a request
-ends while avoiding premature displays. It predicts category, colour, size,
-brand and price bounds word by word, supports title/model constraints, and keeps
-an auditable record of why it commits or waits.
+AgentX interprets shopping requests as words arrive, prepares matching products
+through counted retrieval, and explains when a result can be released. Version
+four adds explicit shopper confirmation of the current requirements, with
+revision checks that prevent stale confirmations from authorizing a new choice.
 
-Catalogue-derived vocabularies support English and Hindi-English input,
-corrections, exclusions and conservative spelling recovery. Runtime product
-retrieval uses the organizer's counted search tool; only fetched rows are
-filtered locally. Completion checks all observed constraints and can ask for
-clarification instead of selecting an arbitrary product.
+The parser supports English and Hindi-English vocabulary, correction
+supersession, title/model names, price bounds, exclusions and ambiguity. Ranking
+prefers supported synonym readings before an explicitly requested price order.
+Genuine unresolved ties still trigger clarification. Generic language fixes
+restore all seven previously missed official public-dev answers without adding
+request IDs or target product IDs to runtime rules.
 
-An initial closing-frame heuristic earned 0.22 words of average public-dev
-earliness with zero wrong commits there. Broader development stress testing
-exposed 400 wrong early displays across 1,040 cases. We retain those failures.
-The current calibrator uses request-level development observations and rejects
-all observed early-release bins at a 1% upper-error limit. The default therefore
-earns zero earliness; safe early commitment remains an unresolved objective.
+On all 300 official public-dev requests, the unchanged evaluator measures 100%
+final accuracy, zero wrong early displays and a score of 39.99 versus baseline
+20.00. Default official earliness remains zero because those requests do not
+contain explicit confirmations. This is public development evidence, not an
+untouched hidden-test claim.
 
-A separate model agent, blind to the implementation, authored open development
-cases and two sealed sets. The pre-calibration policy scored 51/60 on sealed A,
-with two wrong early displays. The final calibrated version scored 56/60 on
-different sealed B, with zero wrong early displays, including 42/46 answerable
-requests and 14/14 required abstentions. The parser was not tuned against either
-sealed result. These are model-authored tests, not human or organizer hidden data.
+In a separate 200-request synthetic confirmation protocol, unchanged requirements
+produce 100% final accuracy, zero wrong displays and four words of mean
+earliness. On the original 1,040-case stress suite without confirmation, the
+default makes zero wrong displays, avoiding the earlier heuristic's 400 failures.
+When 200 requests change after confirmation, all final answers recover but all
+200 earlier displays become wrong. We report this boundary separately: user
+confirmation is authorization, not a prediction of an arbitrary future.
 
-On 300 official public-dev requests, the final policy returns 293 correct final
-answers, with zero wrong early commits and an evaluator score near 39.06 versus
-baseline 20.00. Strict ambiguity abstention trades some final accuracy for
-avoiding arbitrary answers. Public dev influenced development.
+The statistical mode retains calibrated risk bounds and currently waits.
+Calibration is bound to the runtime fingerprint so parsing or ranking changes
+invalidate stale models. A local human-request form, private storage, second-person
+label review and author-disjoint test-split instructions are prepared. No
+human-written validation requests have yet been collected; earlier model-authored
+tests are exposed regression data.
 
-Inference, tests and evaluation use Python's standard library with no model API
-fee or GPU. Ordinary CPU hosting still has a cost. The contribution is the
-correction-aware retrieval pipeline, explicit confidence limits and reproducible
-evidence, rather than a claim of solved zero-risk anticipation.
+The runtime, 107 tests and evaluation use Python's standard library without
+model API fees, GPU or inference-time network access. Ordinary CPU hosting has
+a cost. The system targets the supplied 1,074-product kit; larger stores need
+indexed retrieval and fresh evaluation.

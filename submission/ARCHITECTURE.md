@@ -1,56 +1,57 @@
-# AgentX - Architecture note
+# AgentX v4 - Architecture
 
-## Data and retrieval
+## Pipeline
 
-Vocabulary construction reads catalogue attributes and title/model phrases,
-then discards product rows. Runtime never reads development requests or target
-labels. A counted category prefetch supplies rows for local filtering. Size,
-colour, brand and model changes reuse a covering cache; category changes can
-use a reserved final query. Default total budget: three calls.
+Words -> normalized prefix -> correction-aware constraints -> counted retrieval
+-> semantic ranking -> current requirement revision -> explicit shopper
+confirmation -> early release -> continue reading -> full-request check.
 
-## Prefix interpretation
+## Interpretation and retrieval
 
-Normalization covers punctuation, currency, Unicode digits and selected
-Devanagari shopping forms. The stateless prefix parser maintains positive and
-negative constraints, number phrases, price intersections and correction
-supersession. Independent alternatives are retrieved as a union. Explicit model
-phrases restrict matching to the appropriate title. Unsupported mandatory
-requirements, conflicting readings and multiple exact products can trigger
-clarification instead of arbitrary ranking.
+Initialization builds attribute and model vocabularies, then discards product
+rows. The runtime never reads development labels. A counted category prefetch
+supports local filtering; a changed category can use a reserved completion
+query. Full fetched sets prevent top-k truncation from masquerading as uniqueness.
+Runtime supports number phrases, selected Hindi/Devanagari forms, bounds,
+exclusions, model names, and correction supersession.
 
-## Early-release decision
+## Ranking
 
-Eligibility requires enough attributes, one retrieved product, no unresolved
-cue or conflicting mention, complete tokens, a settling interval, and a
-recognised closing frame. A separate calibrator bins candidate opportunities by
-frame, lexical band and prior-correction state. It counts at most one opportunity
-per request per bin. Product and request IDs are not prediction features.
+A preferred colour reading such as navy in navy blue outranks a cheaper blue
+alternative. Generic category families do not manufacture an arbitrary category
+preference. Explicit cheapest/highest-price requests can order supported rows.
+Product ID stabilizes order only. Genuine top-tier ties require clarification
+unless the shopper explicitly permits a choice. Model interpretation is scoped
+after category replacements so old category words cannot become new model names.
 
-Release also requires at least 30 reference requests and a 95% one-sided Wilson
-upper error bound at most 0.01. Unknown/thin bins wait. Current fitted bins all
-fail this threshold, so the default policy releases only at completion.
-Lexical confidence, candidate probability, support and exact reason codes are
-separate trace fields. An optional heuristic bypass demonstrates early points
-and the resulting delayed-correction failures.
+## Confirmation authority
 
-## Completion and validation
+The default confirmed mode requires enough understood evidence, one supported
+candidate, no unresolved cue/conflict, and a confirmation of the current
+requirement revision. Negated, quoted, question-form, ambiguous and stale
+confirmations are rejected. Apps may call confirm(revision) only after an actual
+shopper action; the text-only interface also accepts documented affirmative
+confirmation phrases. Confirmation is not a candidate probability claim.
 
-finish() rechecks every observed word and returns an ID or abstention reason.
-An earlier wrong display remains penalised by the official evaluator even if
-the final answer recovers. Source/model hashes were frozen before sealed B.
-The linguistic parser hashes are unchanged between independent A and B.
+## Continued observation
 
-## Evidence and limits
+The agent keeps reading after release. Changed constraints invalidate the
+earlier confirmation and completion rechecks all observed words. The official
+scorer still penalizes a wrong earlier display. This residual is measured in
+the post-confirmation-change diagnostic rather than claimed away.
 
-83 regression tests pass. Official public dev: 293/300 final answers, zero wrong
-early commits, zero earliness, score about 39.06. Separately authored sealed B:
-56/60 responses, with 42/46 answerable and 14/14 abstentions. Author was a model
-agent blind to implementation; hidden competition performance is unknown.
-Calibration bounds assume representative independent observations, which
-correlated synthetic templates cannot establish for unseen traffic.
+## Statistical alternative and provenance
 
-## Cost and scale
+The conservative statistical mode requires support >=30 and a 95% one-sided
+Wilson upper error bound <=1%; no fitted cell currently passes. Runtime/model
+fingerprints prevent stale calibration from authorizing release after code
+changes. Human collection is prepared but has zero records. Previous model
+sets are exposed regression data, not new human or hidden validation.
 
-Core runtime uses the standard library, no paid model service or GPU. Prefix
-re-parsing and scans over fetched category rows suit this 1,074-product kit.
-Larger catalogues require indexed retrieval/count APIs and fresh measurements.
+## Evidence and scale
+
+107 tests pass. Official dev: 300/300 final answers, zero wrong displays,
+zero ordinary-request earliness. Explicit synthetic confirmations: four words
+early with unchanged intent. A 200-case changed-after-confirmation set exposes
+200 wrong earlier displays. The 1,074-row kit uses fetched-category scans;
+larger catalogues require indexed search/count APIs and new measurements.

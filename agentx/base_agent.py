@@ -137,7 +137,7 @@ class Agent(AdaptiveAgent):
     """
     def __init__(self, tools):
         self.policy = os.environ.get('AGENTX_POLICY', 'safe')
-        if self.policy in ('conservative','heuristic'): self.policy = 'safe'
+        if self.policy in ('conservative','heuristic','confirmed'): self.policy = 'safe'
         if self.policy not in ('safe', 'adaptive', 'finish_only'):
             raise ValueError('AGENTX_POLICY must be safe, adaptive, or finish_only')
         super().__init__(tools)

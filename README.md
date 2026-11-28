@@ -1,106 +1,99 @@
-# AgentX - streaming commerce with auditable commit decisions
+# AgentX - requirement-confirmed streaming commerce
 
-An experimental text shopping agent with counted retrieval, corrections,
-title/model constraints, explicit abstention, and measured early-commit risk.
+Word-by-word shopping interpretation, counted retrieval, explainable candidate
+ranking, and explicit shopper confirmation before early display.
 
-**Current status:** the calibrated policy rejects every observed early-release
-bin at a 1% error-bound limit. It therefore waits until completion. The early
-heuristic earns earliness on public dev, but fails delayed-correction stress
-tests. This repository documents that unresolved trade-off; it does not claim
-to have solved zero-risk anticipation or to have passed the organizer's hidden set.
+## Current measured results
 
-## Evidence, including failures
+| Set / policy | Correct final responses | Wrong early displays | Mean words early |
+|---|---:|---:|---:|
+| Official public dev, default confirmed mode | 300/300 | 0 | 0.00 |
+| Original generated stress, no confirmation | 1040/1040 | 0 | 0.00 |
+| Synthetic explicit confirmation, unchanged intent | 200/200 | 0 | 4.00 |
+| Synthetic changes after confirmation | 200/200 final answers | 200 | 0.00 |
 
-| Evaluation | Correct responses | Wrong early displays | Notes |
-|---|---:|---:|---|
-| Final official public dev | 293/300 | 0 | Strict ambiguity handling abstains instead of arbitrary tie-breaking |
-| Generated development stress | 1040/1040 | 0 calibrated / 400 initial heuristic | 480 late corrections, 480 controls, 80 ambiguities |
-| Independent author's open development set | 40/40 after repairs | 0 calibrated / 3 heuristic | Was used for parser development |
-| Sealed A, before calibration | 51/60 | 2 | 37/46 answerable; 14/14 required abstentions |
-| Sealed B, final calibrated policy | 56/60 | 0 | 42/46 answerable; 14/14 required abstentions; zero earliness |
+The official score is **39.99 vs baseline 20.00**. The default earns
+zero official earliness because the public requests contain no explicit confirmation
+phrases. The four-word confirmation result is a separate protocol diagnostic,
+not an improvement to ordinary-request leaderboard earliness.
 
-The sealed sets were written by a separate model agent that could see only the
-catalogue/interface, not the implementation. They are **not human-authored** and
-are not the competition's hidden dataset. A and B differ, so their accuracies
-are not a causal before/after comparison. The parser was not tuned after either
-sealed result. Exact utterance overlaps between the authoring sets and public
-dev are zero. Tests are published now and cannot be called unseen in future work.
+The post-confirmation failures are important: if a shopper changes declared-final
+requirements, an earlier display can become wrong. The agent flags the invalidated
+revision and rechecks the final answer; the official evaluator still counts the
+earlier error. This project does not guarantee correctness under arbitrary futures.
 
-An initial closing-frame policy earned 0.22 words/request on public dev, with
-zero wrong commits there. The broader stress suite then found 400 wrong displays.
-Those failures are retained, not averaged away. See [EVALUATION.md](EVALUATION.md).
+**Human-written validation: 0 collected requests.** A local collection form and
+author-disjoint split instructions are ready. They are preparation, not human
+validation results. Previous model-authored sets are now exposed regression data.
 
-## Quick start
+## Run
 
 ```sh
 python scripts/fetch_official_kit.py
 python run_all.py
-python scripts/inspect_request.py --text "Strydo green Drift running shoes size 7 under 8000 if you have it actually size 8"
+python scripts/inspect_request.py --text "Strydo green Drift running shoes size 7 under 8000 confirm these requirements thank you very much"
 ```
 
-Python 3.9+; standard library only for inference, tests and evaluation. The public
-organizer kit is downloaded and hash-verified during setup, then inference is
-offline. Organizer data/code are excluded from this repository and retain their
-original ownership. If downloading fails, put the official five files in
-`official_kit/` using the link in [NOTICE.md](NOTICE.md).
+Python 3.9+, standard library for runtime, tests and evaluation. Organizer data are
+downloaded and hash-verified separately; inference is offline. **107 tests pass.**
 
-## How decisions work
+## What changed in v4
 
-1. Initialization builds attribute/model vocabularies from the catalogue and
-   discards product rows. No development requests or targets are loaded at runtime.
-2. Words update filters; corrections supersede old readings. Searches go through
-   the counted tool. Only fetched rows are filtered locally.
-3. Early-release prerequisites require one retrieved candidate, enough evidence,
-   no unresolved ambiguity/cue, and a recognised closing frame.
-4. A request-level empirical calibrator estimates candidate correctness separately
-   from lexical confidence. Low support, unknown bins, or an error bound above
-   the configured limit produce WAIT with explicit reason codes.
-5. Completion checks all observed constraints, including title/model. Ambiguous,
-   unsupported and no-match requests can abstain. An early display cannot be
-   erased from the official evaluator, even if a later final answer recovers.
+- Fixed seven public-dev failures with general language rules: preferred synonym
+  readings before price, correction-aware model scope, and wristwatch aliases.
+  No request IDs or target product IDs were added to runtime rules.
+- Ranking reports semantic preference, explicit price preference, raw match count
+  and unresolved top ties. Genuine ties still require clarification unless the
+  shopper explicitly allows a choice or requests cheapest/highest price.
+- Confirmation binds to the current requirement revision. Stale, ambiguous,
+  unsupported, negated, quoted and question-form confirmations are rejected.
+- Calibration is tied to the exact runtime fingerprint and fails closed when stale.
+- Added a private, human-only request collection workflow with label review and
+  author-disjoint sealed splits. No model writes participant requests.
 
-`confidence` in observe output remains a lexical score. The trace separately
-reports `candidate_confidence`, training support, a 95% one-sided Wilson error
-bound, every gate, and the commit/wait reasons. The bound assumes representative
-independent requests; correlated templates do not establish a hidden-traffic guarantee.
+## Confirmation interaction
 
-## Policies
+Default `AGENTX_POLICY=confirmed` prefetches and prepares candidates. A shopper can
+confirm the current requirements with `confirm these requirements`, `confirm my
+requirements`, `confirm my filters`, or the selection variants documented in
+agentx/confirmation.py. A real app may call `agent.confirm(requirement_revision)`
+after the shopper explicitly confirms the displayed filters. Never auto-confirm.
 
-- `AGENTX_POLICY=conservative` (default): uses the calibration bound, fails closed.
-- `AGENTX_POLICY=heuristic`: bypasses that risk gate; earns early points but has
-  documented delayed-correction failures. Experimental comparison only.
-- `AGENTX_POLICY=safe`: prepares internally and releases at completion.
-- `AGENTX_POLICY=finish_only`: performs retrieval at completion.
+Confirmation is authorization to act on the current requirements, not a calibrated
+probability or a prediction that no later change will arrive. The system only
+releases a unique, semantically supported candidate and continues observing.
 
-PowerShell: `$env:AGENTX_POLICY='heuristic'`. Bash: prefix the command with
-`AGENTX_POLICY=heuristic`. Search budget defaults to three; a completion call is reserved.
+`AGENTX_POLICY=conservative` retains the statistical error-bound gate; no fitted bin
+currently passes its 1% upper-error limit. `heuristic` remains an unsafe experimental
+comparison. `safe` and `finish_only` wait for completion.
 
-## Calibration and limits
+## Human validation
 
-On 171 development-validation candidate opportunities, Brier score improved from
-0.399 to 0.251 and 10-bin ECE from 0.391 to 0.061. On the tiny independent B cohort
-of three eligible opportunities, calibrated Brier was 0.250 and ECE 0.500; that is
-not evidence of reliable probability calibration under broad distribution shift.
-No trained bin met the 1% upper-error limit, so there are no calibrated early commits.
+```sh
+python scripts/human_collection.py
+```
 
-Two requests can share a prefix and later name different products. A policy that
-commits at that shared prefix cannot be right for both. This limitation cannot
-be removed by a longer settling delay. See [CONFIDENCE.md](CONFIDENCE.md).
+Open http://127.0.0.1:8766/ and follow
+[the collection instructions](human_validation/INSTRUCTIONS.md). Data stay in
+`human_private/`, excluded from Git. Have a second person review labels, split
+whole authors into cohorts, freeze the implementation, then open the sealed set.
+Authorship is self-reported; no automatic certification is claimed.
 
-The parser has finite language coverage and final accuracy is not guaranteed.
-Prefix re-parsing and fetched-category scans target the 1,074-product kit; larger
-stores need indexed search/count APIs and fresh evaluation. No API fees or GPU
-are required, but ordinary CPU hosting still costs money.
+## Evidence and limitations
 
-## Repository map
+The complete official run, policy comparisons, latency, stress results and source
+hashes are in [outputs/v4/benchmark.json](outputs/v4/benchmark.json).
+[EVALUATION.md](EVALUATION.md) distinguishes public development, exposed regression,
+synthetic protocol tests and pending human validation. [CONFIDENCE.md](CONFIDENCE.md)
+explains probabilities, bounds and confirmation authority.
 
-`submission_agent.py` is the official entry point; `agentx/` contains the parser,
-retrieval/lifecycle and calibration; `models/` contains fitted counts only;
-`tests/` has 83 tests; `validation/` contains independently authored cases;
-`outputs/` retains the measured successes and failures; `experiments/v3/` records
-freezes and the pre-calibration checkpoint. `demo.html` replays real inference traces.
+The separately authored model sets remain 51/60 and 56/60 in current regression
+runs. They were independent of v3 implementation at authoring time, not human
+authored, and are no longer unseen. There is no new hidden-set performance claim.
 
-Development used AI assistance. The independent test author was also a model
-agent, blind to the implementation. The team should be able to explain and
-defend the code and its limitations. No subjective 100-point rating is used as
-a validation credential.
+The parser has finite language coverage. Prefix re-parsing and fetched-category
+scans target the 1,074-product kit. Larger stores need indexed retrieval and fresh
+evaluation. No model API fee or GPU is needed; ordinary CPU hosting still costs.
+
+Development used AI assistance. All measured failures remain available, and no
+subjective competition score is used as a validation credential.

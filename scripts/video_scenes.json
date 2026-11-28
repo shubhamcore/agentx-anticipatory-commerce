@@ -1,45 +1,45 @@
 [
   {
-    "title": "Why commit? Why wait?",
+    "title": "Prepare, confirm, then display",
     "kind": "intro",
-    "narration": "AgentX is a streaming commerce experiment. It predicts shopping filters and prepares candidates while words arrive. This version investigates why an early product should be displayed or withheld, using explicit gates, independent test authorship, and empirical calibration. The current evidence does not establish a policy that combines reliable positive earliness with protection against arbitrary delayed corrections."
+    "narration": "AgentX interprets shopping requests word by word. Version four fixes all seven public development errors, improves semantic ranking, and adds explicit shopper confirmation before early display. It prepares candidates before confirmation, then checks the current requirement revision. Confirmation is permission to act on present requirements. It is not a prediction that the shopper will never change their mind."
   },
   {
-    "title": "A counted and auditable pipeline",
+    "title": "A counted, explainable pipeline",
     "kind": "architecture",
-    "narration": "The agent derives vocabulary from the catalogue, then uses counted searches for product retrieval. It checks category, colour, size, brand, price, and model names. Early release requires one retrieved candidate, sufficient evidence, resolved cues, and a recognized closing frame. Candidate probability and its error bound are separate from lexical confidence."
+    "narration": "The pipeline normalizes each prefix, applies corrections, retrieves through counted tools, and ranks supported candidates. Preferred colour meanings come before price ordering. Genuine ties require clarification unless the shopper allows a choice. The statistical alternative remains cautious: no calibrated risk bin currently satisfies its one percent upper error limit. Runtime fingerprints reject stale calibration after code changes."
   },
   {
-    "title": "Calibrated trace: waiting is justified",
+    "title": "Explicit confirmation earns early display",
     "kind": "trace",
-    "narration": "This is actual output from the calibrated agent. A product is prepared before completion, but the risk gate rejects display. The trace records the reference sample size, estimated correctness, error bound, and exact wait reason. When the shopper changes size, preparation updates. The completed request is checked before returning the final product.",
+    "narration": "This is a replay of actual Python agent output. A unique product is prepared while the shopper gives brand, model, colour, size and budget. The agent waits until the shopper explicitly confirms these requirements. It then releases the prepared product before the final thank you words arrive. The reason is shopper authorization, not a claimed one hundred percent confidence probability.",
     "trace": 0
   },
   {
-    "title": "Heuristic trace: a wrong early display",
+    "title": "A later change still invalidates display",
     "kind": "trace",
-    "narration": "The same request exposes the heuristic comparison. It can commit before the shopper finishes, but the later size correction invalidates that earlier display. A correct final answer cannot erase the wrong commit from the official score. We retain this failure rather than presenting final accuracy as proof of safe anticipation.",
+    "narration": "The next trace intentionally changes size after confirming. The earlier display becomes wrong under the official evaluator even though the final answer recovers. The agent flags the invalidated confirmation and checks completion. This is a real boundary of the interaction contract. A confirmation phrase cannot make arbitrary later corrections safe, and the benchmark reports those failures separately.",
     "trace": 1
   },
   {
-    "title": "Ambiguity: ask for clarification",
+    "title": "Ambiguous requests still need clarification",
     "kind": "trace",
-    "narration": "This request does not identify a unique product. The agent abstains and reports that several exact products remain. Title and model names are supported when stated. Unsupported mandatory requirements can also require clarification. This avoids turning incomplete or unfamiliar requests into arbitrary product answers, though abstention reduces official accuracy when the evaluator expects a target.",
+    "narration": "This request leaves multiple supported products. The agent asks for clarification instead of treating catalogue order as evidence. Product identifiers stabilize ordering only. Explicit lowest price can resolve price preference, while a precise colour reading can outrank a cheaper synonym alternative. The trace explains which requirement or ambiguity prevents release.",
     "trace": 2
   },
   {
-    "title": "Public evidence and the trade-off",
+    "title": "Complete official public-dev results",
     "kind": "results",
-    "narration": "On three hundred official public development requests, the final policy returns two hundred ninety three correct final answers. It has zero wrong early displays, but also zero earliness, scoring about thirty nine point zero six against baseline twenty. Broader generated stress found four hundred wrong displays for the earlier heuristic. The calibrated model rejects those observed early release contexts."
+    "narration": "The unchanged official benchmark now gives three hundred correct final answers out of three hundred, with zero wrong early displays. The default score is thirty nine point nine nine versus baseline twenty. Ordinary public requests contain no explicit confirmation, so default official earliness remains zero. One hundred seven tests pass. These are public development results, not an unseen hidden set."
   },
   {
-    "title": "Separate authorship and frozen tests",
+    "title": "Protocol gains and honest limits",
     "kind": "limits",
-    "narration": "A separate model agent authored tests without seeing the implementation. Initial sealed set A scored fifty one of sixty with two wrong early displays. Final calibrated set B scored fifty six of sixty with none. The sets differ, so this is not a causal before and after comparison. Neither set was used to tune the parser or fit calibration."
+    "narration": "Two hundred synthetic requests with unchanged confirmed requirements earn four words early and zero wrong displays. Two hundred changed after confirmation produce two hundred wrong earlier displays, although final answers recover. The original one thousand forty case stress set produces no wrong displays with the default policy. Human collection tools are ready, but no human written requests have been collected yet."
   },
   {
-    "title": "Reproduce, inspect, and challenge",
+    "title": "Reproduce and collect real validation",
     "kind": "closing",
-    "narration": "Eighty three regression tests, source and data hashes, failed cases, and reproduction scripts are included. Calibration improved development validation error, but the independent probability sample has only three eligible opportunities. Hidden competition performance is unknown. The repository documents the unresolved early commitment objective, rather than claiming a ninety point grade or a solved zero risk system."
+    "narration": "The repository includes source and benchmark hashes, all request outputs, a local human collection form, author disjoint split instructions, and submission documents. Earlier model authored tests are exposed regression data. Their results remain fifty one and fifty six out of sixty. Run the scripts, inspect failures, and collect real human validation before claiming broader robustness. Hidden performance and shortlisting remain unknown."
   }
 ]

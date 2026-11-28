@@ -1,2 +1,5 @@
 # Recorded evaluation hashes refer to exact bytes; avoid newline conversion.
 * -text
+*.pdf binary
+*.mp4 binary
+*.zip binary

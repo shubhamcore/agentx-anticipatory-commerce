@@ -1,7 +1,7 @@
 {
   "train_requests": 998,
   "validation_requests": 262,
-  "train_candidate_observations": 658,
+  "train_candidate_observations": 659,
   "validation_candidate_observations": 171,
   "metrics": {
     "lexical_raw_as_candidate_probability": {
@@ -11,10 +11,11 @@
     },
     "calibrated_candidate_probability": {
       "n": 171,
-      "brier": 0.2506462856133007,
-      "ece_10_bins": 0.06147197485048829
+      "brier": 0.2505759544599736,
+      "ece_10_bins": 0.06072973463456384
     }
   },
   "allowed_cells": [],
-  "note": "Development split for calibration only; parser had seen development sets. Neither independent sealed set used to fit."
+  "note": "Development split for calibration only; parser had seen development sets. Neither independent sealed set used to fit.",
+  "runtime_fingerprint": "74ad0a53cd448d34ff632efc39c3bffb2f3e723e4d212c4537bd2696b5532226"
 }

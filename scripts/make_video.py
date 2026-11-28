@@ -78,7 +78,7 @@ def render(t):
         prefix=' '.join(demo['words'][:position]);lines(d,prefix,(72,203),620,size=30)
         risk=state.get('stopping',{}).get('risk',{})
         prob=risk.get('candidate_confidence')
-        label='No calibrated candidate estimate' if prob is None else f"P(correct): {prob:.2f} | upper error: {risk.get('error_upper_95',1):.2f}"
+        label=('Shopper authority / no probability claim' if state.get('stopping',{}).get('release_basis')=='explicit_shopper_confirmation' else 'No calibrated candidate estimate') if prob is None else f"P(correct): {prob:.2f} | upper error: {risk.get('error_upper_95',1):.2f}"
         d.text((72,361),label,font=F[19],fill=MUTED)
         reasons=state.get('stopping',{}).get('reason_codes',[])
         lines(d,', '.join(reasons[-2:]),(72,390),610,size=17)
@@ -89,18 +89,18 @@ def render(t):
             d.text((930,y),str(state['filters'].get(k,'...')),font=F[22],fill=WHITE);y+=44
         early=next((x['commit'] for x in demo['trace'][:position] if x.get('commit')),None)
         commit=early or state.get('proposal')
-        d.text((72,440),'HEURISTIC DISPLAY (RISKY)' if early else 'WAIT / INTERNAL PROPOSAL ONLY',font=F[19],fill=MUTED)
+        d.text((72,440),('PRIOR CONFIRMATION INVALIDATED' if state.get('prior_confirmation_invalidated') else 'SHOPPER-CONFIRMED DISPLAY') if early else 'WAIT / INTERNAL PROPOSAL ONLY',font=F[19],fill=MUTED)
         d.text((72,475),str(commit or 'WAIT'),font=FB[38],fill=GREEN)
         d.text((755,447),f"Counted searches: {state['searches']}",font=F[22],fill=GREEN)
         d.text((755,489),f"Lexical confidence: {state['confidence']:.2f}",font=F[19],fill=MUTED)
         if position==n:d.text((72,532),f"FINAL: {demo['final'] or 'ABSTAIN'}",font=F[19],fill=GREEN)
     elif kind=='results':
-        for i,(value,label) in enumerate([('293 / 300','final answers correct'),('0','wrong early displays'),('0','official words early'),('83','regression tests')]):
+        for i,(value,label) in enumerate([('300 / 300','final answers correct'),('0','wrong early displays'),('0','official words early'),('107','regression tests')]):
             x=77+(i%2)*585;y=185+(i//2)*145
             d.text((x,y),value,font=FB[68],fill=GREEN);d.text((x,y+80),label,font=F[25],fill=WHITE)
-        d.text((77,511),'Calibrated score: 39.06   |   Baseline: 20.00',font=F[25],fill=WHITE)
+        d.text((77,511),'Default score: 39.99   |   Baseline: 20.00',font=F[25],fill=WHITE)
     elif kind=='architecture':
-        stages=['Word stream','Prefix state','Counted search','Proposal state','Final release']
+        stages=['Word stream','Constraints','Counted search','Rank / revise','Confirm / release']
         for i,label in enumerate(stages):
             x=75+i*232
             d.rounded_rectangle((x,220,x+209,313),radius=13,fill='#1e4258')
@@ -108,12 +108,13 @@ def render(t):
             if i<4:d.text((x+214,246),'>',font=FB[30],fill=GREEN)
         lines(d,'Vocabulary at initialization. Product lookups through counted tools. Every word is observed, including words after an early display.',(85,380),1090,size=30)
     elif kind=='limits':
-        d.text((78,181),'56 / 60',font=FB[68],fill='#f4bb79')
-        lines(d,'Correct responses on sealed independent B.',(470,190),700,size=30)
-        d.text((78,316),'0 wrong early displays; 0 official earliness',font=FB[30],fill=GREEN)
-        lines(d,'Separate model-agent author, blind to implementation. Initial A: 51 / 60, with 2 wrong displays. Different sets; no causal before/after claim.',(78,394),1100,size=30)
+        d.text((78,175),'4 words early',font=FB[50],fill=GREEN)
+        lines(d,'200 synthetic confirmations / unchanged intent / 0 wrong displays',(78,248),1100,size=25)
+        d.text((78,319),'200 wrong earlier displays',font=FB[38],fill='#f4bb79')
+        lines(d,'200 changes after confirmation. Final answers recover; earlier errors remain.',(78,379),1100,size=25)
+        lines(d,'Human-written validation: 0 requests. Local collection form is ready.',(78,467),1100,size=25)
     elif kind=='closing':
-        for i,label in enumerate(['83 regression tests','Independent sealed test evidence','One-command reproduction','No model API fees or keys']):
+        for i,label in enumerate(['107 passing tests','Full benchmark and failure outputs','Private human collection workflow','No model API fees or keys']):
             d.text((90,183+i*78),f'0{i+1}',font=FB[30],fill=GREEN);d.text((165,183+i*78),label,font=F[30],fill=WHITE)
     else:
         d.text((82,182),'Prepare. Check. Explain.',font=FB[68],fill=WHITE)

@@ -8,4 +8,4 @@ commands=[['scripts/fetch_official_kit.py'],['-m','unittest','discover','-s','te
 for args in commands:
     print('Running:', ' '.join(args),flush=True)
     subprocess.run([sys.executable,*args],check=True)
-print('Sealed results are retained; see EVALUATION.md for explicit reproduction commands.')
+print('Historical sealed results are retained. See EVALUATION.md for v4 protocol diagnostics; human validation is pending.')
